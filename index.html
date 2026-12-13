@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ==================== SEO ==================== -->
+  <title>Артём Радченко — AI/ML Product Manager &amp; AI Solutions Developer</title>
+  <meta name="description" content="AI/ML Product Manager и разработчик AI-решений с опытом 14+ лет. AI-агенты и автоматизация, LLM/RAG, MVP на Python/FastAPI, Computer Vision. Веду проект от CustDev до внедрения. Обсудим ваш проект.">
+  <link rel="canonical" href="https://artyomr.github.io/ArtyomR/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Артём Радченко — AI/ML Product Manager &amp; AI Solutions Developer">
+  <meta property="og:description" content="Помогаю превращать идеи в работающие AI-продукты: агенты, RAG-решения, MVP. От CustDev до внедрения. 14+ лет в IT.">
+  <meta property="og:url" content="https://artyomr.github.io/ArtyomR/">
+  <meta property="og:image" content="https://artyomr.github.io/ArtyomR/artyom-radchenko.jpg">
+  <meta name="twitter:card" content="summary">
+  <!-- Иконка вкладки: инлайн-SVG, без внешних файлов -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334d399'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='bold' text-anchor='middle' fill='%2306201a'%3EАР%3C/text%3E%3C/svg%3E">
+
+  <!-- Разметка schema.org для поисковых систем -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Артём Радченко",
+    "jobTitle": "AI/ML Product Manager & AI Solutions Developer",
+    "email": "mailto:artyom_r@inbox.ru",
+    "url": "https://artyomr.github.io/ArtyomR/",
+    "sameAs": ["https://github.com/ArtyomR", "https://t.me/So_zercatel"],
+    "knowsAbout": ["AI Agents", "RAG", "LLM", "Computer Vision", "Machine Learning", "Product Management"]
+  }
+  </script>
+
+  <!-- ==================== Шрифты ==================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ==================== Tailwind CSS (CDN, без этапа сборки) ==================== -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Конфигурация Tailwind: фирменный шрифт и «свечение» для акцентных кнопок
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'] },
+          boxShadow: {
+            glow: '0 8px 32px -8px rgba(52, 211, 153, .45)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- ==================== Пользовательские стили и анимации ==================== -->
+  <style>
+    html { scroll-behavior: smooth; } /* плавная прокрутка без JS (дублируется в скрипте) */
+
+    body {
+      background-color: #060a14; /* глубокий сине-чёрный фон */
+      color: #cbd5e1;
+    }
+
+    /* Жёсткое отсечение горизонтального переполнения (без «панорамирования» страницы):
+       clip полностью запрещает прокрутку по X даже программную */
+    html, body { overflow-x: clip; }
+    @supports not (overflow: clip) {
+      html, body { overflow-x: hidden; }
+    }
+
+    ::selection { background: rgba(52, 211, 153, .3); color: #fff; }
+
+    /* Тонкий акцентный скроллбар (WebKit) */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #060a14; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    /* ---------- Шапка ---------- */
+    #header { transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease; border-bottom: 1px solid transparent; }
+    #header.scrolled {
+      background: rgba(6, 10, 20, .82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: rgba(255, 255, 255, .08);
+    }
+
+    /* Подчёркивание активного пункта навигации */
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: ""; position: absolute; left: 0; right: 100%; bottom: -6px; height: 2px;
+      background: linear-gradient(90deg, #34d399, #22d3ee); border-radius: 2px;
+      transition: right .3s ease;
+    }
+    .nav-link:hover::after, .nav-link.active::after { right: 0; }
+
+    /* Бургер-иконка → крестик */
+    .menu-line { display: block; width: 22px; height: 2px; border-radius: 2px; background: #e2e8f0; transition: transform .3s ease, opacity .3s ease; }
+    #menu-btn.open .menu-line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    #menu-btn.open .menu-line:nth-child(2) { opacity: 0; }
+    #menu-btn.open .menu-line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Мобильное меню */
+    #mobile-menu { opacity: 0; transform: translateY(-10px); pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
+    #mobile-menu.open { opacity: 1; transform: none; pointer-events: auto; }
+
+    /* ---------- Декор Hero: сетка и «плавающие» световые пятна ---------- */
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, .07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, .07) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 35%, transparent 100%);
+      mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 35%, transparent 100%);
+    }
+    .orb { position: absolute; border-radius: 9999px; filter: blur(100px); will-change: transform; }
+    .orb-a { width: 480px; height: 480px; top: -140px; left: -120px; background: rgba(16, 185, 129, .35); animation: drift 20s ease-in-out infinite alternate; }
+    .orb-b { width: 420px; height: 420px; top: -60px; right: -140px; background: rgba(14, 165, 233, .3); animation: drift 24s ease-in-out infinite alternate-reverse; }
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(70px, 50px, 0); }
+    }
+
+    /* Пульсирующая точка статуса «Открыт к проектам» */
+    .pulse-dot { position: relative; }
+    .pulse-dot::after {
+      content: ""; position: absolute; inset: -4px; border-radius: 9999px;
+      background: rgba(52, 211, 153, .5); animation: ping 1.8s cubic-bezier(0, 0, .2, 1) infinite;
+    }
+    @keyframes ping { 75%, 100% { transform: scale(2.2); opacity: 0; } }
+
+    /* ---------- Текст с градиентом ---------- */
+    .text-gradient {
+      background: linear-gradient(92deg, #34d399 0%, #22d3ee 55%, #38bdf8 100%);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+    }
+
+    /* ---------- Появление при скролле (IntersectionObserver добавляет .is-visible) ---------- */
+    .reveal { opacity: 0; }
+    .reveal.is-visible { animation: rise .7s cubic-bezier(.16, 1, .3, 1) both; animation-delay: var(--rd, 0ms); }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(26px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* Наведение на стеклянные карточки */
+    .glass {
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .09);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform .35s ease, border-color .35s ease, background-color .35s ease, box-shadow .35s ease;
+    }
+    .glass:hover {
+      transform: translateY(-4px);
+      border-color: rgba(52, 211, 153, .38);
+      background: rgba(255, 255, 255, .055);
+      box-shadow: 0 16px 40px -18px rgba(34, 211, 238, .35);
+    }
+
+    /* Доступность: видим фокус только с клавиатуры */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid #34d399; outline-offset: 3px; border-radius: 6px;
+    }
+
+    /* Уважение к настройке «уменьшить анимации» */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; }
+      .reveal.is-visible { animation: none; }
+      .orb, .pulse-dot::after { animation: none; }
+      .glass, .nav-link::after, #mobile-menu { transition: none; }
+    }
+  </style>
+
+  <!-- Если JS отключён: показываем весь контент и мобильное меню без анимаций -->
+  <noscript>
+    <style>
+      .reveal { opacity: 1; }
+      #mobile-menu { opacity: 1; transform: none; pointer-events: auto; position: static; margin: 0 .75rem .75rem; }
+    </style>
+  </noscript>
+</head>
+
+<body class="font-sans antialiased">
+
+  <!-- Ссылка для быстрого перехода к содержимому с клавиатуры -->
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-emerald-400 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950">Перейти к содержимому</a>
+
+  <!-- ==================== Шапка ==================== -->
+  <header id="header" class="fixed top-0 inset-x-0 z-50">
+    <nav class="mx-auto max-w-6xl px-4 sm:px-6" aria-label="Основная навигация">
+      <div class="flex h-16 items-center justify-between">
+
+        <!-- Логотип -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-400 text-sm font-extrabold text-slate-950 shadow-glow">АР</span>
+          <span class="leading-tight">
+            <span class="block text-sm font-semibold text-white">Артём Радченко</span>
+            <span class="block text-[11px] text-slate-400">AI/ML Product Manager</span>
+          </span>
+        </a>
+
+        <!-- Десктопная навигация -->
+        <ul class="hidden items-center gap-8 md:flex">
+          <li><a href="#about"    class="nav-link text-sm text-slate-400 transition-colors hover:text-white">Обо мне</a></li>
+          <li><a href="#services" class="nav-link text-sm text-slate-400 transition-colors hover:text-white">Услуги</a></li>
+          <li><a href="#process"  class="nav-link text-sm text-slate-400 transition-colors hover:text-white">Процесс</a></li>
+          <li><a href="#projects" class="nav-link text-sm text-slate-400 transition-colors hover:text-white">Кейсы</a></li>
+          <li><a href="#contact"  class="nav-link text-sm text-slate-400 transition-colors hover:text-white">Контакты</a></li>
+        </ul>
+
+        <!-- CTA и бургер -->
+        <div class="flex items-center gap-3">
+          <a href="https://t.me/So_zercatel" target="_blank" rel="noopener"
+             class="hidden rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 px-4 py-2 text-sm font-semibold text-slate-950 shadow-glow transition hover:brightness-110 md:inline-block">
+            Обсудить вашу задачу
+          </a>
+          <button id="menu-btn" type="button"
+                  class="flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-xl border border-white/10 bg-white/5 md:hidden"
+                  aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">
+            <span class="menu-line"></span>
+            <span class="menu-line"></span>
+            <span class="menu-line"></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Мобильное меню (выпадающая панель) -->
+    <div id="mobile-menu" class="absolute inset-x-4 top-[4.25rem] z-50 md:hidden">
+      <div class="rounded-2xl border border-white/10 bg-[#0a1120]/95 p-4 shadow-2xl backdrop-blur-xl">
+        <ul class="flex flex-col">
+          <li><a href="#about"    class="block rounded-lg px-3 py-2.5 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white">Обо мне</a></li>
+          <li><a href="#services" class="block rounded-lg px-3 py-2.5 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white">Услуги</a></li>
+          <li><a href="#process"  class="block rounded-lg px-3 py-2.5 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white">Процесс</a></li>
+          <li><a href="#projects" class="block rounded-lg px-3 py-2.5 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white">Кейсы</a></li>
+          <li><a href="#contact"  class="block rounded-lg px-3 py-2.5 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white">Контакты</a></li>
+        </ul>
+        <a href="https://t.me/So_zercatel" target="_blank" rel="noopener"
+           class="mt-3 block rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 px-4 py-2.5 text-center text-sm font-semibold text-slate-950 shadow-glow">
+          Обсудить вашу задачу
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ==================== 1. Hero ==================== -->
+    <section id="hero" class="relative flex min-h-screen items-center overflow-hidden pt-24 pb-16">
+      <!-- Декор: сетка и световые пятна -->
+      <div class="bg-grid absolute inset-0" aria-hidden="true"></div>
+      <div class="orb orb-a" aria-hidden="true"></div>
+      <div class="orb orb-b" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+
+          <!-- Текстовая часть Hero -->
+          <div class="text-center lg:text-left">
+
+            <!-- Статус -->
+            <p class="reveal inline-flex items-center gap-2.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-4 py-1.5 text-xs font-medium tracking-wide text-emerald-300">
+              <span class="pulse-dot inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
+              Открыт к обсуждению новых проектов
+            </p>
+
+            <!-- Имя и роль -->
+            <h1 class="reveal mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl" style="--rd:80ms">
+              Артём Радченко
+            </h1>
+            <p class="reveal mt-4 text-xl font-semibold sm:text-2xl" style="--rd:160ms">
+              <span class="text-gradient">AI/ML Product Manager &amp; AI Solutions Developer</span>
+            </p>
+
+            <!-- УТП: обращение к болям целевой аудитории -->
+            <p class="reveal mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg lg:mx-0" style="--rd:240ms">
+              Помогаю превращать идеи в работающие AI-продукты и автоматизировать рутину —
+              клиентский сервис, документы, контент — <span class="text-slate-200">без найма большой команды разработки</span>.
+              14+ лет в IT. Практический AI для реальных бизнес-задач, а не «технологии ради технологий».
+            </p>
+
+            <!-- CTA-кнопки -->
+            <div class="reveal mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start" style="--rd:320ms">
+              <a href="https://t.me/So_zercatel" target="_blank" rel="noopener"
+                 class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 px-7 py-3.5 text-sm font-semibold text-slate-950 shadow-glow transition hover:brightness-110 sm:w-auto">
+                <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+                Обсудить вашу задачу
+              </a>
+              <a href="#projects"
+                 class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:border-emerald-400/40 hover:bg-white/10 sm:w-auto">
+                Смотреть кейсы
+                <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Фото: стеклянная рамка с градиентным свечением -->
+          <div class="reveal relative mx-auto w-full max-w-md lg:max-w-none" style="--rd:240ms">
+            <div class="absolute -inset-5 rounded-[2.5rem] bg-gradient-to-br from-emerald-400/25 via-cyan-400/15 to-transparent blur-2xl" aria-hidden="true"></div>
+            <figure class="relative rounded-2xl border border-white/15 bg-white/5 p-2.5 shadow-2xl backdrop-blur">
+              <img src="artyom-radchenko.jpg"
+                   alt="Артём Радченко — AI/ML Product Manager на экспертной конференции"
+                   class="h-auto w-full rounded-xl object-cover"
+                   width="920" height="610" fetchpriority="high">
+            </figure>
+          </div>
+        </div>
+
+        <!-- Ключевые цифры -->
+        <dl class="reveal mt-14 flex flex-wrap items-start justify-center gap-x-12 gap-y-6" style="--rd:400ms">
+          <div class="text-center">
+            <dt class="sr-only">Опыт</dt>
+            <dd class="text-3xl font-extrabold text-white sm:text-4xl">14<span class="text-gradient">+</span></dd>
+            <p class="mt-1 text-xs text-slate-400 sm:text-sm">лет в IT и продуктах</p>
+          </div>
+          <div class="text-center">
+            <dt class="sr-only">Кейсы</dt>
+            <dd class="text-3xl font-extrabold text-white sm:text-4xl">6</dd>
+            <p class="mt-1 text-xs text-slate-400 sm:text-sm">избранных AI-кейсов</p>
+          </div>
+          <div class="text-center">
+            <dt class="sr-only">Награды</dt>
+            <dd class="text-3xl font-extrabold text-white sm:text-4xl">4</dd>
+            <p class="mt-1 text-xs text-slate-400 sm:text-sm">награды и рейтинги</p>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ==================== 2. Обо мне ==================== -->
+    <section id="about" class="scroll-mt-20 py-24 sm:py-32">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal">
+          <span class="inline-flex items-center rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-emerald-300">Обо мне</span>
+          <h2 class="mt-4 max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Продуктовый подход, техническая экспертиза и <span class="text-gradient">ответственность за результат</span>
+          </h2>
+        </div>
+
+        <div class="mt-12 grid gap-12 lg:grid-cols-5 lg:gap-16">
+          <!-- Текст -->
+          <div class="space-y-5 text-base leading-relaxed text-slate-400 lg:col-span-3">
+            <p class="reveal">
+              Более 14 лет в IT: прошёл путь от разработки и аналитики до управления продуктами
+              и цифровой трансформации. Веду проект на всех этапах — от
+              <span class="text-slate-200">CustDev и формулирования концепции</span> до прототипа,
+              MVP и внедрения решения в эксплуатацию.
+            </p>
+            <p class="reveal" style="--rd:80ms">
+              Создавал AI-продукты для агропрома и промышленности: <a href="https://pawlin.ru/chicken_project" target="_blank" rel="noopener" class="text-slate-200 underline decoration-emerald-400/50 underline-offset-4 transition hover:text-emerald-300">«Зоовизор»</a> —
+              бесконтактное взвешивание и анализ состояния птиц с помощью ИИ (продукт включён в реестр
+              Сколково), и <span class="text-slate-200">SmartDoc</span> — интеллектуальный RAG-помощник
+              для птицеводства и технической поддержки.
+            </p>
+            <p class="reveal" style="--rd:160ms">
+              Соединяю продуктовый подход, понимание бизнес-задач и техническую экспертизу.
+              Моя специализация — практическое применение AI для решения реальных бизнес-задач:
+              считаю экономику решения до разработки и довожу проект до работающего инструмента.
+            </p>
+
+            <!-- Технологический стек -->
+            <div class="reveal pt-2" style="--rd:240ms">
+              <p class="text-sm font-semibold uppercase tracking-widest text-slate-500">Ключевые технологии</p>
+              <p class="mt-3 text-sm leading-7 text-slate-300">
+                Python · FastAPI · SQLAlchemy · SQLite · PostgreSQL · LLM · RAG · LangChain · LangGraph ·
+                GigaChat · OpenRouter · PyTorch · Computer Vision
+              </p>
+            </div>
+          </div>
+
+          <!-- Достижения -->
+          <div class="lg:col-span-2">
+            <div class="grid gap-4 sm:grid-cols-2 stagger">
+              <div class="glass reveal rounded-2xl p-5">
+                <svg class="h-7 w-7 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4-4 4"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4 4 4"/></svg>
+                <h3 class="mt-3 text-sm font-semibold text-white">FoodTech 2024</h3>
+                <p class="mt-1 text-xs text-slate-400">профессиональное признание</p>
+              </div>
+              <div class="glass reveal rounded-2xl p-5">
+                <svg class="h-7 w-7 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4-4 4"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4 4 4"/></svg>
+                <h3 class="mt-3 text-sm font-semibold text-white">Startech Awards</h3>
+                <p class="mt-1 text-xs text-slate-400">«Лучшее решение для агропрома ’24»</p>
+              </div>
+              <div class="glass reveal rounded-2xl p-5">
+                <svg class="h-7 w-7 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4-4 4"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4 4 4"/></svg>
+                <h3 class="mt-3 text-sm font-semibold text-white">SBER 500 — Top-25</h3>
+                <p class="mt-1 text-xs text-slate-400">рейтинг 2024 года</p>
+              </div>
+              <div class="glass reveal rounded-2xl p-5">
+                <svg class="h-7 w-7 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4-4 4"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4 4 4"/></svg>
+                <h3 class="mt-3 text-sm font-semibold text-white">Акселератор РСХБ</h3>
+                <p class="mt-1 text-xs text-slate-400">победитель</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. Услуги ==================== -->
+    <section id="services" class="scroll-mt-20 bg-white/[0.015] py-24 sm:py-32">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <span class="inline-flex items-center rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-emerald-300">Услуги</span>
+          <h2 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">Чем я могу быть полезен</h2>
+          <p class="mt-4 text-slate-400">
+            От разовой задачи до продукта «под ключ»: разработка, продуктовая стратегия и внедрение AI в процессы компании.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 stagger">
+          <!-- Услуга 1 -->
+          <article class="glass reveal rounded-2xl p-7">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-300">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="13" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r=".9" fill="currentColor" stroke="none"/><path d="M9.5 16.5h5"/></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-semibold text-white">AI-агенты и автоматизация</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+              Ассистенты и автономные агенты под процессы бизнеса: обработка заявок, клиентский сервис,
+              работа с документами и данными. Интеграция с Telegram, VK, WhatsApp и CRM.
+            </p>
+          </article>
+
+          <!-- Услуга 2 -->
+          <article class="glass reveal rounded-2xl p-7">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-300">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6.5c0 1.38 3.13 2.5 7 2.5s7-1.12 7-2.5V5.5"/><path d="M5 12v6.5c0 1.38 3.13 2.5 7 2.5s7-1.12 7-2.5V12"/></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-semibold text-white">LLM и RAG-решения</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+              Интеллектуальные помощники и корпоративные базы знаний. Поиск, обработка и извлечение
+              информации из документов. Интеграция LLM через OpenRouter, GigaChat и другие API.
+            </p>
+          </article>
+
+          <!-- Услуга 3 -->
+          <article class="glass reveal rounded-2xl p-7">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-300">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-semibold text-white">Прототипы и MVP AI-продуктов</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+              Веб-приложения на Python/FastAPI, Telegram-боты и Mini Apps. Быстрая проверка гипотез
+              и запуск работоспособной версии продукта за недели, а не месяцы.
+            </p>
+          </article>
+
+          <!-- Услуга 4 -->
+          <article class="glass reveal rounded-2xl p-7">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-300">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-semibold text-white">AI/ML Product Management</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+              CustDev, проверка бизнес-гипотез, Product Discovery и продуктовая стратегия.
+              Вывод AI-продукта на рынок — от идеи до метрик и коммерциализации.
+            </p>
+          </article>
+
+          <!-- Услуга 5 -->
+          <article class="glass reveal rounded-2xl p-7">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-300">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-semibold text-white">Computer Vision и ML</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+              Анализ изображений и видео, распознавание объектов, ML-прототипы.
+              Отраслевая экспертиза в агропроме и промышленности — от исследования до пилота.
+            </p>
+          </article>
+
+          <!-- CTA-карточка (закрывает сетку и ведёт в контакт) -->
+          <article class="reveal relative overflow-hidden rounded-2xl border border-emerald-400/25 bg-gradient-to-br from-emerald-400/12 to-cyan-400/10 p-7">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-300">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 10h8"/><path d="M8 13.5h5"/></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-semibold text-white">Не нашли свою задачу?</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              Расскажите о ней в Telegram — предложу решение и честно оценю реализуемость и сроки.
+            </p>
+            <a href="https://t.me/So_zercatel" target="_blank" rel="noopener"
+               class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-300 transition hover:text-emerald-200">
+              Написать в Telegram
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. Процесс работы ==================== -->
+    <section id="process" class="scroll-mt-20 py-24 sm:py-32">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <span class="inline-flex items-center rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-emerald-300">Процесс</span>
+          <h2 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">Как я веду проект</h2>
+          <p class="mt-4 text-slate-400">
+            Понятный путь от идеи до работающего решения — с проверкой гипотез на каждом шаге.
+          </p>
+        </div>
+
+        <ol class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4 stagger">
+          <!-- Шаг 1 -->
+          <li class="glass reveal relative rounded-2xl p-7">
+            <span class="text-gradient text-4xl font-extrabold" aria-hidden="true">01</span>
+            <h3 class="mt-4 text-base font-semibold text-white">Исследование и CustDev</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              Погружаюсь в бизнес-задачу, анализирую потребности пользователей и формулирую
+              проверяемые гипотезы. Оцениваем ценность и экономику решения до разработки.
+            </p>
+          </li>
+          <!-- Шаг 2 -->
+          <li class="glass reveal relative rounded-2xl p-7">
+            <span class="text-gradient text-4xl font-extrabold" aria-hidden="true">02</span>
+            <h3 class="mt-4 text-base font-semibold text-white">Проектирование</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              Выбираю стек и архитектуру, проектирую интеграции, определяю метрики успеха
+              и критерии, по которым будем проверять гипотезы.
+            </p>
+          </li>
+          <!-- Шаг 3 -->
+          <li class="glass reveal relative rounded-2xl p-7">
+            <span class="text-gradient text-4xl font-extrabold" aria-hidden="true">03</span>
+            <h3 class="mt-4 text-base font-semibold text-white">Быстрый прототип / MVP</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              Собираю работоспособную версию с ключевым функционалом и демонстрирую ценность
+              решения на реальных данных и процессах заказчика.
+            </p>
+          </li>
+          <!-- Шаг 4 -->
+          <li class="glass reveal relative rounded-2xl p-7">
+            <span class="text-gradient text-4xl font-extrabold" aria-hidden="true">04</span>
+            <h3 class="mt-4 text-base font-semibold text-white">Внедрение и интеграция</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              Интегрирую решение в процессы и системы компании, передаю в эксплуатацию,
+              обучаю команду и поддерживаю дальнейшее развитие.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== 5. Кейсы / Избранные проекты ==================== -->
+    <section id="projects" class="scroll-mt-20 bg-white/[0.015] py-24 sm:py-32">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <span class="inline-flex items-center rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-emerald-300">Кейсы</span>
+          <h2 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">Избранные проекты</h2>
+          <p class="mt-4 text-slate-400">
+            Реальные работающие решения: от управления производством до мультиагентных систем.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3 stagger">
+
+          <!-- Кейс 1: Управление производством -->
+          <article class="glass reveal flex flex-col overflow-hidden rounded-2xl p-7">
+            <figure class="-mx-7 -mt-7 mb-6">
+              <a href="https://web-production-d989c3a3.up.railway.app" target="_blank" rel="noopener" aria-label="Открыть демо «Управление производством»">
+                <img src="https://raw.githubusercontent.com/ArtyomR/tracker_production_control/main/docs/screenshots/kanban_production.png"
+                     alt="Скриншот Kanban-доски приложения управления производством"
+                     class="aspect-[16/10] w-full object-cover" width="1440" height="900" loading="lazy">
+              </a>
+            </figure>
+            <p class="text-xs font-semibold uppercase tracking-widest text-cyan-300/80">Веб-приложение</p>
+            <h3 class="mt-2 text-lg font-semibold text-white">Управление производством</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-400">
+              Управление производственным циклом: Kanban-доска, роли и права доступа,
+              печатные формы. Прохождение заказа от закупки до отгрузки.
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-2" aria-label="Технологии">
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">Python</li>
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">FastAPI</li>
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">SQLAlchemy</li>
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">SQLite</li>
+            </ul>
+            <div class="mt-5 flex items-center gap-5 border-t border-white/10 pt-4">
+              <a href="https://github.com/ArtyomR/tracker_production_control" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-300 transition hover:text-emerald-300">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                GitHub
+              </a>
+              <a href="https://web-production-d989c3a3.up.railway.app" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-300 transition hover:text-emerald-200">
+                Демо
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Кейс 2: Photo AI Form -->
+          <article class="glass reveal flex flex-col rounded-2xl p-7">
+            <p class="text-xs font-semibold uppercase tracking-widest text-cyan-300/80">Vision AI · Сервис</p>
+            <h3 class="mt-2 text-lg font-semibold text-white">AI-анализ фото</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-400">
+              Гибкий AI-сервис анализа изображений с настраиваемыми сценариями:
+              загружаете фото и вопросы — получаете структурированное заключение.
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-2" aria-label="Технологии">
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">Python</li>
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">FastAPI</li>
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">Vision AI</li>
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">OpenRouter</li>
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">GigaChat</li>
+            </ul>
+            <div class="mt-5 flex items-center gap-5 border-t border-white/10 pt-4">
+              <a href="https://github.com/ArtyomR/photo-ai-form" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-300 transition hover:text-emerald-300">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                GitHub
+              </a>
+              <a href="https://photo-ai-form.onrender.com/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-300 transition hover:text-emerald-200">
+                Демо
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Кейс 3: AI-планировщик путешествий -->
+          <article class="glass reveal flex flex-col overflow-hidden rounded-2xl p-7">
+            <figure class="-mx-7 -mt-7 mb-6">
+              <a href="https://artyomr.github.io/tracker_travel_planning/miniapp/" target="_blank" rel="noopener" aria-label="Открыть демо Mini App «AI-планировщик путешествий»">
+                <img src="https://raw.githubusercontent.com/ArtyomR/tracker_travel_planning/main/docs/screenshots/mini-app-2.png"
+                     alt="Скриншот Telegram Mini App планировщика путешествий"
+                     class="aspect-[16/10] w-full object-cover object-top" width="465" height="853" loading="lazy">
+              </a>
+            </figure>
+            <p class="text-xs font-semibold uppercase tracking-widest text-cyan-300/80">Telegram-бот · Mini App</p>
+            <h3 class="mt-2 text-lg font-semibold text-white">AI-планировщик путешествий</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-400">
+              Telegram-бот для самостоятельных путешествий: генерирует концепции поездки
+              и маршруты, дополнен Telegram Mini App.
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-2" aria-label="Технологии">
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">Python</li>
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">aiogram 3</li>
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">OpenRouter</li>
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">SQLite</li>
+            </ul>
+            <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-4">
+              <a href="https://github.com/ArtyomR/tracker_travel_planning" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-300 transition hover:text-emerald-300">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                GitHub
+              </a>
+              <a href="https://web.telegram.org/k/#@travel_tracker_p_bot" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-300 transition hover:text-emerald-200">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+                Демо в Telegram
+              </a>
+              <a href="https://artyomr.github.io/tracker_travel_planning/miniapp/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-300 transition hover:text-emerald-200">
+                Mini App
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Кейс 4: AI-чат-бот для бизнеса -->
+          <article class="glass reveal flex flex-col rounded-2xl p-7">
+            <p class="text-xs font-semibold uppercase tracking-widest text-cyan-300/80">AI-чат-бот · Клиентский сервис</p>
+            <h3 class="mt-2 text-lg font-semibold text-white">AI-чат-бот для бизнеса</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-400">
+              AI-бот клиентского сервиса с базой знаний и управлением лидами:
+              отвечает на вопросы клиентов и передаёт заявки бизнесу.
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-2" aria-label="Технологии">
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">Python</li>
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">VK API</li>
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">OpenRouter</li>
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">SQLite</li>
+            </ul>
+            <div class="mt-5 flex items-center gap-5 border-t border-white/10 pt-4">
+              <a href="https://github.com/ArtyomR/refrigerator-repair-bot" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-300 transition hover:text-emerald-300">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                GitHub
+              </a>
+            </div>
+          </article>
+
+          <!-- Кейс 5: Contract Check / Multi-Agent -->
+          <article class="glass reveal flex flex-col rounded-2xl p-7">
+            <p class="text-xs font-semibold uppercase tracking-widest text-cyan-300/80">Multi-Agent · Документы</p>
+            <h3 class="mt-2 text-lg font-semibold text-white">Проверка договоров</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-400">
+              Извлечение ключевых условий из договоров: суммы и сроки — детерминированно
+              и с провенансом, сложные сценарии — мультиагентная обработка на LangGraph.
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-2" aria-label="Технологии">
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">Python</li>
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">LangGraph</li>
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">GigaChat</li>
+            </ul>
+            <div class="mt-5 flex items-center gap-5 border-t border-white/10 pt-4">
+              <a href="https://github.com/ArtyomR/contract-check" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-300 transition hover:text-emerald-300">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                GitHub
+              </a>
+              <a href="https://github.com/ArtyomR/Contract-Multi-Agent-LangGraph-GigaChat" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-300 transition hover:text-emerald-300">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                Мультиагент
+              </a>
+            </div>
+          </article>
+
+          <!-- Кейс 6: Обзор рынка ИИ-протоколирования -->
+          <article class="glass reveal flex flex-col overflow-hidden rounded-2xl p-7">
+            <figure class="-mx-7 -mt-7 mb-6">
+              <a href="https://ai-peregovory-report-4c9c.zai-ai.site/" target="_blank" rel="noopener" aria-label="Открыть отчёт об ИИ-протоколировании переговоров">
+                <img src="case-ai-report.png"
+                     alt="Скриншот отчёта: данные Яндекс Вордстат о спросе на ИИ-протоколирование переговоров"
+                     class="aspect-[16/10] w-full object-cover object-top" width="988" height="708" loading="lazy">
+              </a>
+            </figure>
+            <p class="text-xs font-semibold uppercase tracking-widest text-cyan-300/80">Продуктовое исследование</p>
+            <h3 class="mt-2 text-lg font-semibold text-white">Обзор рынка ИИ-протоколирования</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-400">
+              Анализ российского рынка ИИ-протоколирования переговоров: конкуренты,
+              продуктовые решения и возможности — продуктовая экспертиза и аналитика.
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-2" aria-label="Навыки">
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">Product Research</li>
+              <li class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-300">Analytics</li>
+            </ul>
+            <div class="mt-5 flex items-center gap-5 border-t border-white/10 pt-4">
+              <a href="https://ai-peregovory-report-4c9c.zai-ai.site/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-300 transition hover:text-emerald-200">
+                Открыть отчёт
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <p class="reveal mt-10 text-center text-sm text-slate-500">
+          Больше проектов и экспериментов — в профиле
+          <a href="https://github.com/ArtyomR" target="_blank" rel="noopener" class="font-medium text-emerald-300 transition hover:text-emerald-200">github.com/ArtyomR</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 6. Контакты ==================== -->
+    <section id="contact" class="relative scroll-mt-20 overflow-hidden py-24 sm:py-32">
+      <!-- Лёгкое световое пятно для акцента на финальном CTA -->
+      <div class="orb" style="width:460px;height:460px;bottom:-220px;left:50%;transform:translateX(-50%);background:rgba(16,185,129,.18)" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <span class="inline-flex items-center rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-emerald-300">Контакты</span>
+          <h2 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Давайте обсудим <span class="text-gradient">ваш проект</span>
+          </h2>
+          <p class="mt-5 text-slate-400 sm:text-lg">
+            Не просто экспериментирую с нейросетями — помогаю превращать AI в работающие
+            бизнес-инструменты. Расскажите о задаче: обсудим решение, сроки и первый шаг.
+          </p>
+          <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <a href="https://t.me/So_zercatel" target="_blank" rel="noopener"
+               class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 px-7 py-3.5 text-sm font-semibold text-slate-950 shadow-glow transition hover:brightness-110 sm:w-auto">
+              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+              Написать в Telegram
+            </a>
+            <a href="mailto:artyom_r@inbox.ru"
+               class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:border-emerald-400/40 hover:bg-white/10 sm:w-auto">
+              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              Отправить email
+            </a>
+          </div>
+        </div>
+
+        <!-- Карточки контактов -->
+        <div class="mt-14 grid gap-5 sm:grid-cols-3 stagger">
+          <a href="mailto:artyom_r@inbox.ru" class="glass reveal flex items-center gap-4 rounded-2xl p-6">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-300">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </span>
+            <span class="min-w-0">
+              <span class="block text-xs text-slate-400">Email</span>
+              <span class="block truncate text-sm font-semibold text-white">artyom_r@inbox.ru</span>
+            </span>
+          </a>
+          <a href="https://t.me/So_zercatel" target="_blank" rel="noopener" class="glass reveal flex items-center gap-4 rounded-2xl p-6">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-300">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+            </span>
+            <span class="min-w-0">
+              <span class="block text-xs text-slate-400">Telegram</span>
+              <span class="block truncate text-sm font-semibold text-white">@So_zercatel</span>
+            </span>
+          </a>
+          <a href="https://github.com/ArtyomR" target="_blank" rel="noopener" class="glass reveal flex items-center gap-4 rounded-2xl p-6">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-300">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </span>
+            <span class="min-w-0">
+              <span class="block text-xs text-slate-400">GitHub</span>
+              <span class="block truncate text-sm font-semibold text-white">github.com/ArtyomR</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== Футер ==================== -->
+  <footer class="border-t border-white/10 py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
+      <p class="text-sm text-slate-500">
+        © <span id="year">2026</span> Артём Радченко · AI/ML Product Manager &amp; AI Solutions Developer
+      </p>
+      <nav class="flex items-center gap-6" aria-label="Социальные сети">
+        <a href="https://t.me/So_zercatel" target="_blank" rel="noopener" class="text-sm text-slate-400 transition hover:text-white">Telegram</a>
+        <a href="https://github.com/ArtyomR" target="_blank" rel="noopener" class="text-sm text-slate-400 transition hover:text-white">GitHub</a>
+        <a href="mailto:artyom_r@inbox.ru" class="text-sm text-slate-400 transition hover:text-white">Email</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ==================== JavaScript ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      var header      = document.getElementById('header');
+      var menuBtn     = document.getElementById('menu-btn');
+      var mobileMenu  = document.getElementById('mobile-menu');
+      var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---- Текущий год в футере ---- */
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      /* ---- Фон шапки после прокрутки ---- */
+      function onScroll() {
+        header.classList.toggle('scrolled', window.scrollY > 12);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      /* ---- Мобильное меню ---- */
+      function setMenu(open) {
+        menuBtn.classList.toggle('open', open);
+        mobileMenu.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      }
+      menuBtn.addEventListener('click', function () {
+        setMenu(!mobileMenu.classList.contains('open'));
+      });
+      // Закрытие по Escape
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+          setMenu(false);
+          menuBtn.focus();
+        }
+      });
+      // Закрытие по клику вне меню
+      document.addEventListener('click', function (e) {
+        if (mobileMenu.classList.contains('open') &&
+            !mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+          setMenu(false);
+        }
+      });
+
+      /* ---- Плавная прокрутка к якорям с учётом фиксированной шапки ---- */
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var id = link.getAttribute('href');
+          if (id.length < 2) return; // пустой якорь — пропускаем
+          var target = document.querySelector(id);
+          if (!target) return;
+          e.preventDefault();
+          setMenu(false); // закрываем мобильное меню, если открыто
+          var top = target.getBoundingClientRect().top + window.scrollY - 64;
+          window.scrollTo({ top: Math.max(top, 0), behavior: prefersReduced ? 'auto' : 'smooth' });
+          history.replaceState(null, '', id);
+        });
+      });
+
+      /* ---- Появление элементов при скролле (Intersection Observer) ----
+         Контейнеры .stagger задают каскадную задержку своим детям через --rd. */
+      document.querySelectorAll('.stagger').forEach(function (group) {
+        Array.prototype.forEach.call(group.children, function (child, i) {
+          child.style.setProperty('--rd', (i * 70) + 'ms');
+        });
+      });
+
+      if ('IntersectionObserver' in window && !prefersReduced) {
+        var revealObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target); // анимируем один раз
+            }
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      } else {
+        // Без IntersectionObserver или при reduced motion — просто показываем всё
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+
+      /* ---- Подсветка активного раздела в навигации (scrollspy) ---- */
+      var navLinks = document.querySelectorAll('.nav-link');
+      var sections = document.querySelectorAll('main section[id]');
+      if ('IntersectionObserver' in window) {
+        var spyObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach(function (l) {
+              l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id);
+            });
+          });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        sections.forEach(function (s) { spyObserver.observe(s); });
+      }
+    })();
+  </script>
+</body>
+</html>
