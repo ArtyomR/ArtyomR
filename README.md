@@ -198,7 +198,8 @@ Telegram-бот с AI для планирования самостоятельн
 
 ### 5. AI Chatbot for Business --- интеллектуальный бот для клиентского сервиса
 
-[GitHub Repository](https://github.com/ArtyomR/refrigerator-repair-bot)
+[GitHub Repository](https://github.com/ArtyomR/refrigerator-repair-bot) ·
+[Демо в VK](https://vk.ru/club243637979)
 
 Чат-бот для сообщества сервиса по ремонту холодильников.
 
@@ -421,7 +422,8 @@ visualization, and 183 automated tests.
 
 ### 5. AI Chatbot for Business
 
-[GitHub Repository](https://github.com/ArtyomR/refrigerator-repair-bot)
+[GitHub Repository](https://github.com/ArtyomR/refrigerator-repair-bot) ·
+[Live demo on VK](https://vk.ru/club243637979)
 
 An AI-powered customer service chatbot with a knowledge base and lead
 management capabilities.
