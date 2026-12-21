@@ -222,6 +222,22 @@ Telegram-бот с AI для планирования самостоятельн
 
 **Stack:** Python.
 
+### 7. Чат-бот ВК «Инвазивные растения» --- сбор сообщений об очагах инвазивных видов
+
+[GitHub Repository](https://github.com/ArtyomR/invasive-plants-vk-bot) ·
+[Демо в VK](https://vk.ru/club244021799)
+
+Чат-бот ВКонтакте, собирающий от жителей сообщения о местах произрастания
+инвазивных растений (в первую очередь борщевика Сосновского).
+
+-   Приём до 5 фотографий и координат места съёмки прямо в диалоге.
+-   Пошаговый сценарий: фото → координаты → комментарий.
+-   Сохранение отчётов в SQLite для картографии очагов и будущей
+    AI-верификации.
+-   Автоматизированные тесты, покрытие ключевых модулей ≥ 90%.
+
+**Stack:** Python, vk_api, SQLite.
+
 ## 🤝 Открыт к сотрудничеству
 
 Буду полезен, если вам нужно:
@@ -438,6 +454,17 @@ A prototype for extracting key terms from supply contracts using
 deterministic processing and source provenance, without relying on LLMs.
 
 **Stack:** Python.
+
+### 7. VK Chatbot "Invasive Plants"
+
+[GitHub Repository](https://github.com/ArtyomR/invasive-plants-vk-bot) ·
+[Live demo on VK](https://vk.ru/club244021799)
+
+A VK chatbot that collects residents' reports about invasive plant sites
+(primarily Sosnowsky's hogweed): photos and GPS coordinates, stored for
+mapping infestation hotspots and future AI verification.
+
+**Stack:** Python, vk_api, SQLite.
 
 ## 🤝 Let's Work Together
 
